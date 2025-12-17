@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Poultry Rwanda</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ========== Base Styles ========== */
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: #2c3e50;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            min-height: 100vh;
+            background: url("{% static 'images/poultry-bg.jpg' %}") no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 0;
+        }
+
+        .hero .content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 0.3em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h2 {
+            font-size: 2em;
+            margin-bottom: 1em;
+            color: #f1c40f;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 1.5em;
+        }
+
+        .hero ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2em;
+        }
+
+        .hero li {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        /* Buttons */
+        .btn, .btn-secondary {
+            display: inline-block;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1em;
+            transition: background-color 0.25s ease, transform 0.1s ease;
+        }
+        .btn { background-color: #28a745; color: #fff; }
+        .btn-secondary { background-color: #007bff; color: #fff; }
+        .btn:hover, .btn-secondary:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>SMART POULTRY RWANDA</h1>
+            <h2>POULTRY FARMING</h2>
+            <p>Navigate poultry farming with environmental alerts, flock health insights, feeding schedules and:</p>
+            <ul>
+                <li>✅ Monitor Environment and flock alerts for timely actions</li>
+                <li>✅ Manage flock health, productivity, feeding schedules and treatments with ease</li>
+                <li>✅ Generate comprehensive performance reports for insights</li>
+            </ul>
+            <div class="buttons">
+                <a href="{% url 'register' %}" class="btn">REGISTER</a>
+                <a href="{% url 'login' %}" class="btn btn-secondary">SIGN IN</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

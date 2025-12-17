@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Smart Poultry Rwanda</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="login-page">
+        <div class="left-panel">
+            <h2>POULTRY FARMING SYSTEM</h2>
+            <p>Navigate poultry farming with environmental alerts, flock health insights, feeding schedules and:</p>
+            <ul>
+                <li>✔ Monitor Environment and flock alerts for timely actions</li>
+                <li>✔ Manage flock health, productivity, feeding schedules and treatments with ease</li>
+                <li>✔ Generate comprehensive performance reports for insights</li>
+            </ul>
+            <footer>
+                Smart Poultry Rwanda © 2025 | FAQ | Support | Tutorials | Contact
+            </footer>
+        </div>
+        <div class="right-panel">
+            <div class="back-home">
+                <a href="{% url 'home' %}" class="btn-back">⬅ Back to Home</a>
+            </div>
+            <h2>LOGIN</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Login</button>
+            </form>
+           
+        </div>
+    </div>
+</body>
+</html>

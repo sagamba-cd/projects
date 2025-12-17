@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Poultry Rwanda - Full Report</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; font-size: 14px; }
+        h1, h2 { text-align: center; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Full Report for {{ farmer.get_full_name }}</h1>
+
+    <h2>🐔 Flock Health</h2>
+    <p><strong>Total Birds:</strong> {{ total_birds }}</p>
+    <p><strong>Mortality Rate:</strong> {{ mortality_rate }}%</p>
+
+    <h2>🍽️ Feeding Records</h2>
+    <table>
+        <thead><tr><th>Date</th><th>Feed Type</th><th>Quantity</th></tr></thead>
+        <tbody>
+            {% for feed in feed_records %}
+            <tr><td>{{ feed.date }}</td><td>{{ feed.feed_type }}</td><td>{{ feed.quantity }}</td></tr>
+            {% empty %}
+            <tr><td colspan="3">No feeding records yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>💊 Treatments</h2>
+    <table>
+        <thead><tr><th>Symptoms</th><th>Affected Birds</th><th>Date</th><th>Advisor Reply</th></tr></thead>
+        <tbody>
+            {% for msg in farmer_messages %}
+            <tr>
+                <td>{{ msg.symptoms }}</td>
+                <td>{{ msg.affected_birds }}</td>
+                <td>{{ msg.date_reported }}</td>
+                <td>{{ msg.reply|default:"Pending" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No treatments recorded yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>📊 Reports Summary</h2>
+    <table>
+        <thead><tr><th>Date</th><th>Report Type</th><th>Details</th></tr></thead>
+        <tbody>
+            {% for r in reports %}
+            <tr><td>{{ r.date }}</td><td>{{ r.report_type }}</td><td>{{ r.details }}</td></tr>
+            {% empty %}
+            <tr><td colspan="3">No reports available yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reply to Farmer - Smart Poultry Rwanda</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+        .reply-form-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        .reply-form-container h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .reply-form-container textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            resize: vertical;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .reply-form-container button {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .reply-form-container button:hover {
+            background-color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <div class="reply-form-container">
+        <h2>Reply to {{ message.sender.get_full_name }}</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <textarea name="reply" rows="5" placeholder="Write your response here..." required></textarea>
+            <button type="submit">Send Reply</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Treatment & Recommendations - Smart Poultry Rwanda</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ========== Base Styles ========== */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f9;
+            color: #2c3e50;
+        }
+
+        /* ========== Dashboard Layout ========== */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background-color: #2c3e50;
+            color: white;
+            padding-top: 30px;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar nav ul li {
+            margin: 0;
+        }
+        .sidebar nav ul li a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+        .sidebar nav ul li a:hover,
+        .sidebar nav ul li.active a {
+            background-color: #34495e;
+        }
+        .notification-badge {
+          background-color: #e74c3c;
+          color: white;
+          font-size: 12px;
+          font-weight: bold;
+          padding: 2px 6px;
+          border-radius: 12px;
+           margin-left: 8px;
+    }
+
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            background-color: #fff;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .logout-btn {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .logout-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: #28a745;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.1s ease;
+        }
+        .btn:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* Alerts */
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        /* Form Section */
+        .form-section {
+            margin-top: 30px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .form-section h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #34495e;
+        }
+        .form-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .form-section input,
+        .form-section select,
+        .form-section button {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        .form-section button {
+            background-color: #007bff;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .form-section button:hover {
+            background-color: #0069d9;
+        }
+
+        /* Tracker Section */
+        .tracker-section {
+            margin-top: 30px;
+        }
+        .tracker-section h2 {
+            font-size: 20px;
+            color: #34495e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        th {
+            background-color: #ecf0f1;
+        }
+
+        /* Advisor reply styles */
+        .advisor-reply {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .waiting-reply {
+            color: #e67e22;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>SMART POULTRY RWANDA</h2>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'farmer_dashboard' %}">🏠 Home</a></li>
+                    <li><a href="{% url 'flock_metrics' %}">🐔 Flock Health</a></li>
+                    <li><a href="{% url 'environment_monitoring' %}">🍽️ Feeding</a></li>
+                    <li class="active"><a href="{% url 'treatment_tracker' %}">💊 Treatment
+                        {% if reply_count > 0 %} 
+                         <span class="notification-badge">{{ reply_count }}</span> 
+                        {% endif %}
+                    </a></li>
+                    <li><a href="{% url 'reports_dashboard' %}">📊 Reports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Receive Recommendation on Input Health Issues and Track Treatment</h1>
+                <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+            </header>
+
+            <p>Get recommendations for health concerns and update treatment records</p>
+
+            <button class="btn">🧠 Get Recommendation</button>
+
+            {% if success_message %}
+            <div class="alert-success">
+                {{ success_message }}
+            </div>
+            {% endif %}
+
+            <section class="form-section">
+                <h2>Input Health Issues</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    <label for="advisor_id">Select Advisor:</label>
+                    <select name="advisor_id" required>
+                        <option value="">-- Select Advisor --</option> 
+                        {% for advisor in advisors %}
+                        <option value="{{ advisor.user.id }}">
+                            {{ advisor.user.get_full_name }}-{{ advisor.telephone }} ({{ advisor.location }})
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <input type="text" name="symptoms" placeholder="Symptoms" required>
+                    <input type="text" name="affected_birds" placeholder="Affected Birds" required>
+                    <input type="date" name="date_reported" required>
+                    <button type="submit">Submit</button>
+                </form>
+            </section>
+
+            <section class="tracker-section">
+                <h2>Treatment Tracker</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symptoms</th>
+                            <th>Affected Birds</th>
+                            <th>Date Reported</th>
+                            <th>Advisor Reply</th>
+                        </tr> 
+                    </thead>
+                    <tbody>
+                        {% for msg in farmer_messages %}
+                        <tr>
+                            <td>{{ msg.symptoms }}</td>
+                            <td>{{ msg.affected_birds }}</td>
+                            <td>{{ msg.date_reported }}</td>
+                            <td>
+                                {% if msg.reply %}
+                                    <span class="advisor-reply">{{ msg.reply }}</span>
+                                {% else %}
+                                    <span class="waiting-reply">Waiting for advisor response...</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4">No reports yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <footer>
+                Smart Poultry Rwanda © 2025 | FAQ | Support | Tutorials | Contact
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

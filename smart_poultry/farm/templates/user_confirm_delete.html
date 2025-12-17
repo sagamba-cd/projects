@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Delete</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .confirm-delete-container {
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .confirm-delete-container h2 {
+            font-size: 1.8em;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .confirm-delete-container p {
+            font-size: 1.1em;
+            color: #34495e;
+            margin-bottom: 30px;
+        }
+
+        .confirm-delete-container form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .confirm-delete-container button {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .confirm-delete-container button:hover {
+            background-color: #c0392b;
+        }
+
+        .confirm-delete-container a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .confirm-delete-container a:hover {
+            background-color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirm-delete-container">
+        <h2>Confirm Delete</h2>
+        <p>Are you sure you want to delete {{ user.get_full_name }}?</p>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Yes, Delete</button>
+            <a href="{% url 'admin_dashboard' %}">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

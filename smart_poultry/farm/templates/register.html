@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Smart Poultry Rwanda</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="register-page">
+        <!-- Left Info Panel -->
+        <div class="left-panel">
+            <h2>POULTRY FARMING</h2>
+            <p>Navigate poultry farming with environmental alerts, flock health insights, feeding schedules and:</p>
+            <ul>
+                <li>✔ Monitor environment and flock alerts for timely actions</li>
+                <li>✔ Manage flock health, productivity, feeding schedules and treatments with ease</li>
+                <li>✔ Generate comprehensive performance reports for insights</li>
+            </ul>
+            <footer>
+                Smart Poultry Rwanda © 2025 | FAQ | Support | Tutorials | Contact
+            </footer>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="right-panel">
+             <div class="back-home">
+                    <a href="{% url 'home' %}" class="btn-back">⬅ Back to Home</a>
+                </div>
+            <div class="form-container">
+                <h2 class="form-title">Create Your Account</h2>
+                <p class="form-subtitle">Join Smart Poultry Rwanda and manage your farm smarter.</p>
+
+               <form method="POST" class="signup-form">
+                 {% csrf_token %}
+                 {{ form.non_field_errors }}
+                 <p>{{ form.username.label_tag }} {{ form.username }} {{ form.username.errors }}</p>
+                 <p>{{ form.first_name.label_tag }} {{ form.first_name }} {{ form.first_name.errors }}</p>
+                 <p>{{ form.last_name.label_tag }} {{ form.last_name }} {{ form.last_name.errors }}</p>
+                 <p>{{ form.email.label_tag }} {{ form.email }} {{ form.email.errors }}</p>
+                 <p>{{ form.role.label_tag }} {{ form.role }}</p>
+                 <p>{{ form.telephone.label_tag }} {{ form.telephone }}{{ form.telephone.errors }}</p>
+                 <p>{{ form.location.label_tag }} {{ form.location }}</p>
+                 <p>{{ form.poultry_size.label_tag }} {{ form.poultry_size }}</p>
+                 <p>{{ form.password1.label_tag }} {{ form.password1 }}
+                    {{ form.password1.errors }}
+                 </p>
+                 <p>{{ form.password2.label_tag }} {{ form.password2 }} {{ form.password2.errors }}</p>
+                 <button type="submit" class="btn">Sign Up</button>
+              </form>
+
+
+                <!-- Back to Home -->
+               
+            </div>
+        </div>
+    </div>
+</body>
+</html>
